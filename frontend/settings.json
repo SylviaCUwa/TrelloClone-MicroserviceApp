@@ -1,0 +1,5 @@
+{
+  "omnisharp.enabled": true,
+  "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+  "editor.formatOnSave": true
+}

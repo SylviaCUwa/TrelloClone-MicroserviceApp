@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/TrelloClone.Api.props" />
+</Project>
