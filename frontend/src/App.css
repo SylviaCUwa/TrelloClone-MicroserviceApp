@@ -1,0 +1,442 @@
+/* ============================================
+   styles/App.css - COMPLETE STYLES
+   ============================================ */
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Noto Sans', 'Ubuntu', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafbfc;
+  color: #172b4d;
+}
+
+/* Global Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #172b4d;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Global Link Styles */
+a {
+  color: #0052cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Global Button Styles */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ============================================
+   AI BANNER STYLES
+   ============================================ */
+.ai-banner {
+  background: linear-gradient(135deg, #deebff 0%, #b3d4ff 100%);
+  border-bottom: 1px solid #b3d4ff;
+  padding: 18px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+.ai-banner-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.ai-banner-text {
+  font-size: 15px;
+  color: #0052cc;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.ai-banner-text a {
+  color: #0052cc;
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.ai-banner-text a:hover {
+  color: #0065ff;
+  text-decoration: none;
+}
+
+.ai-banner-icon {
+  font-size: 16px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive design for AI banner */
+@media (max-width: 768px) {
+  .ai-banner-text {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ai-banner-container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-banner-text {
+    font-size: 12px;
+  }
+
+  .ai-banner {
+    padding: 10px 0;
+  }
+}
+
+/* ============================================
+   APP LAYOUT
+   ============================================ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  /* padding: 5px; */
+}
+
+/* ============================================
+   NAVBAR STYLES
+   ============================================ */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e6ea;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  height: 64px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #172b4d;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.navbar-brand:hover {
+  text-decoration: none;
+}
+
+
+.navbar-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #21437f;
+  margin-left: 4px;
+}
+
+.navbar-center {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+}
+
+.nav-link {
+  color: #5e6c84;
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #172b4d;
+  background-color: #f4f5f7;
+  text-decoration: none;
+}
+
+.nav-link:focus,
+.nav-link:active {
+  color: #0052cc;
+  background-color: #deebff;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+.btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.btn-outline {
+  color: #5e6c84;
+  background-color: transparent;
+  border-color: #dfe1e6;
+}
+
+.btn-outline:hover {
+  color: #172b4d;
+  background-color: #f4f5f7;
+  border-color: #c1c7d0;
+  text-decoration: none;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: #0052cc;
+  border-color: #0052cc;
+}
+
+.btn-primary:hover {
+  background-color: #0065ff;
+  border-color: #0065ff;
+  text-decoration: none;
+}
+
+/* Mobile menu button visibility */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #5e6c84;
+  padding: 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background-color: #f4f5f7;
+  color: #172b4d;
+}
+
+/* Mobile menu styling */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e6ea;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+/* Show mobile menu button on small screens, hide desktop nav */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .navbar-center {
+    display: none;
+  }
+
+  .navbar-right .btn {
+    display: none;
+  }
+
+  .navbar-right .mobile-menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-title {
+    display: none;
+  }
+}
+
+/* ============================================
+   PAGE STYLES
+   ============================================ */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #172b4d;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #5e6c84;
+  line-height: 1.5;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 8px 16px;
+  }
+
+  .navbar-center {
+    display: none;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .navbar-logo {
+    height: 28px;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    min-height: 32px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .page-container {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 8px 12px;
+  }
+
+  .navbar-right {
+    gap: 4px;
+  }
+
+  .btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .navbar-title {
+    display: none;
+  }
+
+  .main-content {
+    padding: 12px;
+  }
+}
